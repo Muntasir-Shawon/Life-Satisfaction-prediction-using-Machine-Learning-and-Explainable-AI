@@ -1,0 +1,99 @@
+{
+    "best_regression_model": "Lasso Regression",
+    "best_classification_model": "XGBoost",
+    "regression_benchmark": [
+        {
+            "model": "Ridge Regression",
+            "r2_score": 0.537,
+            "rmse": 0.5451,
+            "mae": 0.4306,
+            "pearson_r": 0.7328
+        },
+        {
+            "model": "Lasso Regression",
+            "r2_score": 0.5443,
+            "rmse": 0.5407,
+            "mae": 0.4265,
+            "pearson_r": 0.7387
+        },
+        {
+            "model": "Support Vector Regressor",
+            "r2_score": 0.4335,
+            "rmse": 0.6029,
+            "mae": 0.4858,
+            "pearson_r": 0.6639
+        },
+        {
+            "model": "Random Forest",
+            "r2_score": 0.4607,
+            "rmse": 0.5883,
+            "mae": 0.4625,
+            "pearson_r": 0.6831
+        },
+        {
+            "model": "Extra Trees",
+            "r2_score": 0.4441,
+            "rmse": 0.5972,
+            "mae": 0.4685,
+            "pearson_r": 0.6728
+        },
+        {
+            "model": "Gradient Boosting",
+            "r2_score": 0.4794,
+            "rmse": 0.578,
+            "mae": 0.4524,
+            "pearson_r": 0.6925
+        },
+        {
+            "model": "XGBoost",
+            "r2_score": 0.5041,
+            "rmse": 0.5641,
+            "mae": 0.4431,
+            "pearson_r": 0.7102
+        },
+        {
+            "model": "LightGBM",
+            "r2_score": 0.494,
+            "rmse": 0.5698,
+            "mae": 0.4486,
+            "pearson_r": 0.7032
+        }
+    ],
+    "classification_benchmark": [
+        {
+            "model": "Logistic Regression",
+            "accuracy": 0.605,
+            "precision_weighted": 0.6127,
+            "recall_weighted": 0.605,
+            "f1_weighted": 0.6031
+        },
+        {
+            "model": "Random Forest",
+            "accuracy": 0.6017,
+            "precision_weighted": 0.638,
+            "recall_weighted": 0.6017,
+            "f1_weighted": 0.5847
+        },
+        {
+            "model": "Gradient Boosting",
+            "accuracy": 0.5917,
+            "precision_weighted": 0.5975,
+            "recall_weighted": 0.5917,
+            "f1_weighted": 0.5899
+        },
+        {
+            "model": "XGBoost",
+            "accuracy": 0.6067,
+            "precision_weighted": 0.6149,
+            "recall_weighted": 0.6067,
+            "f1_weighted": 0.605
+        },
+        {
+            "model": "LightGBM",
+            "accuracy": 0.5967,
+            "precision_weighted": 0.602,
+            "recall_weighted": 0.5967,
+            "f1_weighted": 0.5945
+        }
+    ]
+}
