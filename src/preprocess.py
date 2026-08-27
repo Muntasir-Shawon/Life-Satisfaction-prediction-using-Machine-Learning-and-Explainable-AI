@@ -9,23 +9,28 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.pipeline import Pipeline
 import joblib
 
+from sklearn.impute import SimpleImputer
+
 def identify_column_types(X):
     """
     Identifies numerical and categorical columns from DataFrame X.
+    Excludes high-cardinality country names from one-hot encoding if present.
     """
-    cat_cols = X.select_dtypes(include=['object', 'category']).columns.tolist()
+    cat_cols = [c for c in X.select_dtypes(include=['object', 'category']).columns if c != 'Country_Name']
     num_cols = X.select_dtypes(include=['int64', 'float64', 'int32', 'float32']).columns.tolist()
     return num_cols, cat_cols
 
 def build_preprocessor(num_cols, cat_cols):
     """
-    Builds a ColumnTransformer pipeline with StandardScaler and OneHotEncoder.
+    Builds a ColumnTransformer pipeline with SimpleImputer, StandardScaler and OneHotEncoder.
     """
     num_pipeline = Pipeline([
+        ('imputer', SimpleImputer(strategy='median')),
         ('scaler', StandardScaler())
     ])
     
     cat_pipeline = Pipeline([
+        ('imputer', SimpleImputer(strategy='most_frequent')),
         ('onehot', OneHotEncoder(drop='first', sparse_output=False, handle_unknown='ignore'))
     ])
     

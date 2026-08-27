@@ -1,6 +1,6 @@
 """
 Interactive Life Satisfaction Prediction and XAI Demonstration App.
-Run in interactive CLI mode or evaluate pre-configured archetype profiles.
+Evaluates national / population profiles using the real Kaggle World Happiness dataset models.
 """
 
 import sys
@@ -12,101 +12,56 @@ from predict import LifeSatisfactionPredictor
 
 ARCHETYPES = {
     "1": {
-        "name": "Well-Balanced Professional (Urban, High Health, Strong Support)",
+        "name": "High Well-Being Nation (Western Europe / Nordic Profile)",
         "data": {
-            'Age': 34,
-            'Gender': 'Female',
-            'Education_Level': 'Master',
-            'Urban_Rural': 'Urban',
-            'Employment_Status': 'Employed Full-Time',
-            'Monthly_Income_USD': 7800.0,
-            'Financial_Stress_Index': 2.1,
-            'Physical_Health_Score': 8.8,
-            'Mental_Health_Index': 8.9,
-            'Sleep_Hours_Per_Night': 7.8,
-            'Healthcare_Access_Rating': 9.0,
-            'Social_Support_Score': 8.7,
-            'Family_Relationship_Quality': 9.1,
-            'Community_Involvement_Score': 7.0,
-            'Generosity_Index': 7.5,
-            'Weekly_Working_Hours': 38.0,
-            'Work_Life_Balance_Score': 8.5,
-            'Job_Satisfaction_Score': 8.7,
-            'Commute_Time_Minutes': 20.0,
-            'Freedom_Life_Choices': 8.8,
-            'Perception_of_Corruption': 2.5,
-            'Trust_in_Institutions': 8.2,
-            'Safety_Security_Index': 8.9,
-            'Environmental_Quality_Score': 8.0,
-            'Air_Quality_Index': 30.0
+            'Regional_Indicator': 'Western Europe',
+            'Year': 2024,
+            'Log_GDP_per_Capita': 10.95,
+            'Social_Support': 0.96,
+            'Healthy_Life_Expectancy': 74.0,
+            'Freedom_Life_Choices': 0.95,
+            'Generosity': 0.16,
+            'Perceptions_of_Corruption': 0.18,
+            'Positive_Affect': 0.82,
+            'Negative_Affect': 0.16
         }
     },
     "2": {
-        "name": "High-Stress Overworked Worker (Long Hours, Low Support, Sleep Deprived)",
+        "name": "Emerging Middle-Income Nation (Latin America Profile)",
         "data": {
-            'Age': 42,
-            'Gender': 'Male',
-            'Education_Level': 'Bachelor',
-            'Urban_Rural': 'Urban',
-            'Employment_Status': 'Employed Full-Time',
-            'Monthly_Income_USD': 3900.0,
-            'Financial_Stress_Index': 8.2,
-            'Physical_Health_Score': 5.2,
-            'Mental_Health_Index': 4.1,
-            'Sleep_Hours_Per_Night': 5.2,
-            'Healthcare_Access_Rating': 5.5,
-            'Social_Support_Score': 4.3,
-            'Family_Relationship_Quality': 4.8,
-            'Community_Involvement_Score': 3.0,
-            'Generosity_Index': 3.5,
-            'Weekly_Working_Hours': 58.0,
-            'Work_Life_Balance_Score': 3.2,
-            'Job_Satisfaction_Score': 4.0,
-            'Commute_Time_Minutes': 75.0,
-            'Freedom_Life_Choices': 4.5,
-            'Perception_of_Corruption': 6.8,
-            'Trust_in_Institutions': 4.0,
-            'Safety_Security_Index': 5.5,
-            'Environmental_Quality_Score': 4.8,
-            'Air_Quality_Index': 88.0
+            'Regional_Indicator': 'Latin America and Caribbean',
+            'Year': 2024,
+            'Log_GDP_per_Capita': 9.45,
+            'Social_Support': 0.88,
+            'Healthy_Life_Expectancy': 67.5,
+            'Freedom_Life_Choices': 0.81,
+            'Generosity': -0.05,
+            'Perceptions_of_Corruption': 0.78,
+            'Positive_Affect': 0.84,
+            'Negative_Affect': 0.28
         }
     },
     "3": {
-        "name": "Peaceful Retiree in Nature (Rural, High Community, Zero Work Stress)",
+        "name": "Vulnerable / Low-Income Nation (Sub-Saharan Africa Profile)",
         "data": {
-            'Age': 68,
-            'Gender': 'Female',
-            'Education_Level': 'Vocational',
-            'Urban_Rural': 'Rural',
-            'Employment_Status': 'Retired',
-            'Monthly_Income_USD': 3200.0,
-            'Financial_Stress_Index': 3.0,
-            'Physical_Health_Score': 6.8,
-            'Mental_Health_Index': 8.5,
-            'Sleep_Hours_Per_Night': 8.0,
-            'Healthcare_Access_Rating': 7.2,
-            'Social_Support_Score': 8.9,
-            'Family_Relationship_Quality': 9.4,
-            'Community_Involvement_Score': 8.5,
-            'Generosity_Index': 8.0,
-            'Weekly_Working_Hours': 0.0,
-            'Work_Life_Balance_Score': 9.2,
-            'Job_Satisfaction_Score': 8.0,
-            'Commute_Time_Minutes': 0.0,
-            'Freedom_Life_Choices': 8.2,
-            'Perception_of_Corruption': 3.8,
-            'Trust_in_Institutions': 7.5,
-            'Safety_Security_Index': 9.0,
-            'Environmental_Quality_Score': 9.2,
-            'Air_Quality_Index': 18.0
+            'Regional_Indicator': 'Sub-Saharan Africa',
+            'Year': 2024,
+            'Log_GDP_per_Capita': 7.65,
+            'Social_Support': 0.58,
+            'Healthy_Life_Expectancy': 52.0,
+            'Freedom_Life_Choices': 0.65,
+            'Generosity': 0.02,
+            'Perceptions_of_Corruption': 0.84,
+            'Positive_Affect': 0.64,
+            'Negative_Affect': 0.38
         }
     }
 }
 
 def display_prediction(predictor, profile_name, data):
-    print(f"\n{'='*65}")
+    print(f"\n{'='*70}")
     print(f" PROFILE: {profile_name}")
-    print(f"{'='*65}")
+    print(f"{'='*70}")
     
     result = predictor.predict(data)
     
@@ -120,16 +75,17 @@ def display_prediction(predictor, profile_name, data):
     print(f"\n[-] Key Negative Drivers (Detractors):")
     for d in result['top_detractors']:
         print(f"    * {d['Feature']:<32} : {d['SHAP_Impact']:.3f} pts")
-    print(f"{'='*65}\n")
+    print(f"{'='*70}\n")
 
 def main():
     parser = argparse.ArgumentParser(description="Life Satisfaction ML & Explainable AI Prediction App")
     parser.add_argument("--demo", action="store_true", help="Run automated demonstration on all archetypes")
     args = parser.parse_args()
     
-    print("\n-----------------------------------------------------------")
+    print("\n-------------------------------------------------------------------")
     print("  Life Satisfaction Predictor & Explainable AI (XAI) CLI")
-    print("-----------------------------------------------------------")
+    print("  Trained on Real-Life Kaggle World Happiness & Life Ladder Dataset")
+    print("-------------------------------------------------------------------")
     
     predictor = LifeSatisfactionPredictor()
     
@@ -139,9 +95,9 @@ def main():
         return
         
     print("\nSelect an option:")
-    print(" 1) Evaluate 'Well-Balanced Professional' profile")
-    print(" 2) Evaluate 'High-Stress Overworked Worker' profile")
-    print(" 3) Evaluate 'Peaceful Retiree in Nature' profile")
+    print(" 1) Evaluate 'High Well-Being Nation (Nordic Profile)'")
+    print(" 2) Evaluate 'Emerging Middle-Income Nation (Latin America Profile)'")
+    print(" 3) Evaluate 'Vulnerable / Low-Income Nation (Sub-Saharan Africa Profile)'")
     print(" 4) Run all demo profiles")
     print(" Q) Quit")
     

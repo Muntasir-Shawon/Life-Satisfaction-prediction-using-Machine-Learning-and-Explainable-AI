@@ -80,38 +80,38 @@ def generate_xai_reports():
     plt.close()
     print(f"      Saved Bar Plot: {bar_path}")
     
-    # 3.3 SHAP Dependence Plot: Mental Health & Social Support
+    # 3.3 SHAP Dependence Plot: Log GDP per capita & Social Support
     plt.figure(figsize=(10, 6))
-    if 'Mental_Health_Index' in X_test_trans.columns and 'Social_Support_Score' in X_test_trans.columns:
+    if 'Log_GDP_per_Capita' in X_test_trans.columns and 'Social_Support' in X_test_trans.columns:
         shap.dependence_plot(
-            'Mental_Health_Index',
+            'Log_GDP_per_Capita',
             shap_values,
             X_test_trans,
-            interaction_index='Social_Support_Score',
+            interaction_index='Social_Support',
             show=False
         )
-        plt.title("SHAP Dependence: Mental Health Index vs. SHAP Value (Colored by Social Support)",
+        plt.title("SHAP Dependence: Log GDP per capita vs. SHAP Value (Colored by Social Support)",
                   fontsize=12, fontweight='bold', pad=12)
         plt.tight_layout()
-        dep_path1 = os.path.join(figures_dir, '08_shap_dependence_mental_health.png')
+        dep_path1 = os.path.join(figures_dir, '08_shap_dependence_gdp_social.png')
         plt.savefig(dep_path1, dpi=300, bbox_inches='tight')
         plt.close()
         print(f"      Saved Dependence Plot 1: {dep_path1}")
 
-    # 3.4 SHAP Dependence Plot: Monthly Income & Financial Stress
+    # 3.4 SHAP Dependence Plot: Healthy Life Expectancy & Freedom
     plt.figure(figsize=(10, 6))
-    if 'Monthly_Income_USD' in X_test_trans.columns and 'Financial_Stress_Index' in X_test_trans.columns:
+    if 'Healthy_Life_Expectancy' in X_test_trans.columns and 'Freedom_Life_Choices' in X_test_trans.columns:
         shap.dependence_plot(
-            'Monthly_Income_USD',
+            'Healthy_Life_Expectancy',
             shap_values,
             X_test_trans,
-            interaction_index='Financial_Stress_Index',
+            interaction_index='Freedom_Life_Choices',
             show=False
         )
-        plt.title("SHAP Dependence: Monthly Income vs. SHAP Value (Colored by Financial Stress)",
+        plt.title("SHAP Dependence: Healthy Life Expectancy vs. SHAP Value (Colored by Freedom)",
                   fontsize=12, fontweight='bold', pad=12)
         plt.tight_layout()
-        dep_path2 = os.path.join(figures_dir, '09_shap_dependence_income.png')
+        dep_path2 = os.path.join(figures_dir, '09_shap_dependence_health_freedom.png')
         plt.savefig(dep_path2, dpi=300, bbox_inches='tight')
         plt.close()
         print(f"      Saved Dependence Plot 2: {dep_path2}")

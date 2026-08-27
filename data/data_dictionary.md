@@ -1,51 +1,41 @@
-# Dataset Dictionary: Life Satisfaction & Well-Being
+# Dataset Dictionary: Real-World World Happiness & Life Satisfaction Dataset
 
-This dataset provides individual-level socio-economic, health, psychological, environmental, and governance indicators modeled in accordance with international well-being frameworks (OECD Better Life Index, World Happiness Report, and WHO Quality of Life standards).
+**Source:** [Kaggle: World Happiness Report (ahsan81/world-happiness-report)](https://www.kaggle.com/datasets/ahsan81/world-happiness-report) & [Gallup World Poll](https://www.gallup.com/analytics/318875/global-happiness-center.aspx) / [United Nations Sustainable Development Solutions Network (SDSN)](https://worldhappiness.report/).
 
-## Target Variables
-
-| Variable Name | Type | Unit / Range | Description |
-| :--- | :--- | :--- | :--- |
-| `Life_Satisfaction_Score` | Continuous Float | `1.0` to `10.0` | Primary regression target representing overall subjective well-being on a Cantril ladder scale. |
-| `Satisfaction_Level` | Categorical Ordinal | `Low`, `Medium`, `High` | Classification target derived from satisfaction scores (`Low < 6.40`, `Medium 6.40–7.45`, `High > 7.45`). |
+This real-world dataset captures global subjective well-being across **166 countries** spanning **2005 to 2020** ($N=1,949$ country-year observations).
 
 ---
 
-## Predictive Features
+## 🎯 Target Variables
 
-### 1. Demographics & Context
-- `Age` (Integer, `18`–`80`): Age of the respondent in years.
-- `Gender` (Categorical, `Male`, `Female`, `Non-binary`): Reported gender identity.
-- `Education_Level` (Categorical, `High School`, `Vocational`, `Bachelor`, `Master`, `Doctorate`): Highest completed education tier.
-- `Urban_Rural` (Categorical, `Urban`, `Suburban`, `Rural`): Residential living environment.
+| Variable Name | Type | Domain / Range | Description |
+| :--- | :--- | :--- | :--- |
+| `Life_Satisfaction_Score` | Continuous Float | `2.375` – `8.019` | The **Cantril Life Ladder** score. Respondents rate their current life from `0` (worst possible life) to `10` (best possible life). |
+| `Satisfaction_Level` | Categorical Ordinal | `Low`, `Medium`, `High` | Standard tier categorization: `Low (< 4.80)`, `Medium (4.80 – 6.20)`, `High (> 6.20)`. |
 
-### 2. Economic & Financial
-- `Monthly_Income_USD` (Continuous, `$1,200`–`$18,000`): Monthly net household income in USD.
-- `Employment_Status` (Categorical, `Employed Full-Time`, `Employed Part-Time`, `Self-Employed`, `Unemployed`, `Retired`): Current employment status.
-- `Financial_Stress_Index` (Continuous, `1.0`–`10.0`): Perceived financial difficulty (1 = none, 10 = extreme stress).
+---
 
-### 3. Health & Mental Well-Being
-- `Physical_Health_Score` (Continuous, `1.0`–`10.0`): Self-assessed physical health and vitality.
-- `Mental_Health_Index` (Continuous, `1.0`–`10.0`): Psychological well-being, mood stability, and resilience.
-- `Sleep_Hours_Per_Night` (Continuous, `4.0`–`10.5`): Average hours of restorative sleep per night.
-- `Healthcare_Access_Rating` (Continuous, `1.0`–`10.0`): Accessibility and affordability of healthcare services.
+## 📊 Predictive Features
 
-### 4. Social & Interpersonal
-- `Social_Support_Score` (Continuous, `1.0`–`10.0`): Perceived availability of friends or community to count on in times of trouble.
-- `Family_Relationship_Quality` (Continuous, `1.0`–`10.0`): Strength, closeness, and satisfaction with immediate family bonds.
-- `Community_Involvement_Score` (Continuous, `1.0`–`10.0`): Engagement in volunteering, neighborhood clubs, or local civic groups.
-- `Generosity_Index` (Continuous, `1.0`–`10.0`): Proclivity toward charitable giving and prosocial behavior.
+### 1. Geographic & Temporal Identifiers
+- `Country_Name` (String): Name of the nation (166 sovereign countries).
+- `Regional_Indicator` (Categorical): Global geographic and socio-cultural region (*Western Europe*, *North America and ANZ*, *Latin America and Caribbean*, *Central and Eastern Europe*, *East Asia*, *Southeast Asia*, *South Asia*, *Middle East and North Africa*, *Sub-Saharan Africa*, *Commonwealth of Independent States*).
+- `Year` (Integer, `2005` – `2020`): Survey reporting year.
 
-### 5. Work & Daily Life
-- `Weekly_Working_Hours` (Continuous, `0`–`75`): Total working hours per week.
-- `Work_Life_Balance_Score` (Continuous, `1.0`–`10.0`): Satisfaction with equilibrium between professional and personal life.
-- `Job_Satisfaction_Score` (Continuous, `1.0`–`10.0`): Self-rated career and daily job fulfillment.
-- `Commute_Time_Minutes` (Continuous, `0`–`120`): Daily one-way commute duration in minutes.
+### 2. Economic & Material Prosperity
+- `Log_GDP_per_Capita` (Continuous, `6.63` – `11.65`): Natural log of Gross Domestic Product per capita at Purchasing Power Parity (PPP in constant 2017 international dollars), sourced from the World Development Indicators (World Bank).
 
-### 6. Freedom, Governance & Environment
-- `Freedom_Life_Choices` (Continuous, `1.0`–`10.0`): Perceived freedom to make significant life decisions autonomously.
-- `Perception_of_Corruption` (Continuous, `1.0`–`10.0`): Perceived corruption across public administration and business (higher = more corruption).
-- `Trust_in_Institutions` (Continuous, `1.0`–`10.0`): Confidence in legal, civic, and governmental systems.
-- `Safety_Security_Index` (Continuous, `1.0`–`10.0`): Feeling of personal safety walking alone and living in neighborhood.
-- `Environmental_Quality_Score` (Continuous, `1.0`–`10.0`): Access to green spaces, clean water, and general environmental quality.
-- `Air_Quality_Index` (Continuous, `10`–`150`): Ambient AQI score (lower = cleaner air).
+### 3. Social Support & Community
+- `Social_Support` (Continuous, `0.29` – `0.99`): National average of binary responses ($0$ or $1$) to the Gallup question: *"If you were in trouble, do you have relatives or friends you can count on to help you whenever you need them?"*
+
+### 4. Health & Longevity
+- `Healthy_Life_Expectancy` (Continuous, `32.3` – `77.1` years): Healthy Life Expectancy at birth (HALE), extracted from World Health Organization (WHO) Global Health Observatory data repositories.
+
+### 5. Freedom & Governance
+- `Freedom_Life_Choices` (Continuous, `0.26` – `0.99`): National average of responses to: *"Are you satisfied or dissatisfied with your freedom to choose what you do with your life?"*
+- `Perceptions_of_Corruption` (Continuous, `0.035` – `0.983`): The average of binary answers to two Gallup questions measuring corruption in government and in business.
+- `Generosity` (Continuous, `-0.33` – `0.70`): The residual of regressing national average responses to the question: *"Have you donated money to a charity in the past month?"* on GDP per capita.
+
+### 6. Emotional Affect
+- `Positive_Affect` (Continuous, `0.32` – `0.94`): Average frequency of positive emotional states (happiness, laughter, enjoyment) experienced during the previous day.
+- `Negative_Affect` (Continuous, `0.08` – `0.70`): Average frequency of negative emotional states (worry, sadness, anger) experienced during the previous day.

@@ -1,6 +1,6 @@
 """
 Inference and Local Explanation module.
-Accepts custom individual profile inputs, outputs predicted Life Satisfaction score/level,
+Accepts country / population profile inputs, outputs predicted Life Satisfaction score/tier,
 and provides instantaneous SHAP-based feature attribution (boosters vs detractors).
 """
 
@@ -14,7 +14,7 @@ from preprocess import TabularPreprocessor
 
 class LifeSatisfactionPredictor:
     """
-    End-to-End Predictor and Local Explainer for Subjective Well-Being.
+    End-to-End Predictor and Local Explainer for Subjective Well-Being on Real-World Data.
     """
     def __init__(self, models_dir=None):
         if models_dir is None:
@@ -55,58 +55,48 @@ class LifeSatisfactionPredictor:
             clf_pred = self.clf_model.predict(X_trans)[0]
             category = self.inv_class_mapping.get(clf_pred, str(clf_pred))
         else:
-            category = 'High' if score > 7.45 else ('Low' if score < 6.40 else 'Medium')
+            category = 'High' if score > 6.20 else ('Low' if score < 4.80 else 'Medium')
             
         # 3. Local SHAP Attribution
         shap_vals = self.explainer(X_trans)
         feature_contributions = pd.DataFrame({
             'Feature': X_trans.columns,
-            'SHAP_Impact': shap_vals.values[0],
-            'Value': df_input.iloc[0].values[:len(X_trans.columns)] if len(df_input.columns) == len(X_trans.columns) else 0
+            'SHAP_Impact': shap_vals.values[0]
         }).sort_values(by='SHAP_Impact', ascending=False)
         
         boosters = feature_contributions[feature_contributions['SHAP_Impact'] > 0].head(4).to_dict('records')
         detractors = feature_contributions[feature_contributions['SHAP_Impact'] < 0].tail(4).iloc[::-1].to_dict('records')
         
+        expected_val = self.explainer.expected_value
+        if isinstance(expected_val, (np.ndarray, list)):
+            expected_val = float(expected_val[0])
+        else:
+            expected_val = float(expected_val)
+            
         return {
             'predicted_score': score,
             'satisfaction_level': category,
-            'base_value': round(float(self.explainer.expected_value), 2) if hasattr(self.explainer, 'expected_value') else 6.92,
+            'base_value': round(expected_val, 2),
             'top_boosters': boosters,
             'top_detractors': detractors
         }
 
 if __name__ == '__main__':
-    # Sample Test Profile
+    # Sample Test Profile (High Social Support & Economic Stability)
     sample_profile = {
-        'Age': 32,
-        'Gender': 'Female',
-        'Education_Level': 'Bachelor',
-        'Urban_Rural': 'Urban',
-        'Employment_Status': 'Employed Full-Time',
-        'Monthly_Income_USD': 5200.0,
-        'Financial_Stress_Index': 3.2,
-        'Physical_Health_Score': 8.5,
-        'Mental_Health_Index': 8.2,
-        'Sleep_Hours_Per_Night': 7.5,
-        'Healthcare_Access_Rating': 8.0,
-        'Social_Support_Score': 8.1,
-        'Family_Relationship_Quality': 8.6,
-        'Community_Involvement_Score': 6.0,
-        'Generosity_Index': 6.5,
-        'Weekly_Working_Hours': 38.0,
-        'Work_Life_Balance_Score': 7.8,
-        'Job_Satisfaction_Score': 8.0,
-        'Commute_Time_Minutes': 25.0,
-        'Freedom_Life_Choices': 8.0,
-        'Perception_of_Corruption': 3.5,
-        'Trust_in_Institutions': 7.2,
-        'Safety_Security_Index': 8.0,
-        'Environmental_Quality_Score': 7.5,
-        'Air_Quality_Index': 35.0
+        'Regional_Indicator': 'Western Europe',
+        'Year': 2024,
+        'Log_GDP_per_Capita': 10.85,
+        'Social_Support': 0.95,
+        'Healthy_Life_Expectancy': 73.5,
+        'Freedom_Life_Choices': 0.94,
+        'Generosity': 0.15,
+        'Perceptions_of_Corruption': 0.20,
+        'Positive_Affect': 0.80,
+        'Negative_Affect': 0.18
     }
     
-    print("\nEvaluating Sample Profile...")
+    print("\nEvaluating Real-World Profile Profile...")
     predictor = LifeSatisfactionPredictor()
     result = predictor.predict(sample_profile)
     

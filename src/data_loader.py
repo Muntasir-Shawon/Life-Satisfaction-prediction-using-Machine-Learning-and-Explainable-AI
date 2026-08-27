@@ -31,7 +31,7 @@ def get_feature_target_split(df, task='regression'):
     task: 'regression' (Life_Satisfaction_Score) or 'classification' (Satisfaction_Level)
     """
     target_col = 'Life_Satisfaction_Score' if task == 'regression' else 'Satisfaction_Level'
-    drop_cols = ['Life_Satisfaction_Score', 'Satisfaction_Level']
+    drop_cols = ['Country_Name', 'Life_Satisfaction_Score', 'Satisfaction_Level']
     
     X = df.drop(columns=[col for col in drop_cols if col in df.columns])
     y = df[target_col]
