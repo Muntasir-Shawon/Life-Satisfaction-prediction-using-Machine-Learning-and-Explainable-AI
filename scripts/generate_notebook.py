@@ -14,7 +14,7 @@ def create_notebook():
                 "# 🌟 Life Satisfaction Prediction using Machine Learning & Explainable AI (XAI)\n",
                 "\n",
                 "**Author:** Muntasir Shawon  \n",
-                "**Dataset:** [Real-World Kaggle World Happiness Report & Gallup World Poll Data](https://www.kaggle.com/datasets/ahsan81/world-happiness-report)  \n",
+                "**Dataset:** [Real-World Kaggle World Happiness Report (UN SDSN)](https://www.kaggle.com/datasets/unsdsn/world-happiness)  \n",
                 "**Objective:** Build a high-performance machine learning system to predict the **Cantril Life Ladder (Life Satisfaction Score)** and multi-class tiers (`Low`, `Medium`, `High`), followed by rigorous interpretability analysis using **SHAP (SHapley Additive exPlanations)**.\n",
                 "\n",
                 "---\n",

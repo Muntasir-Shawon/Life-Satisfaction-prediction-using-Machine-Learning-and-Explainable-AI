@@ -1,6 +1,6 @@
 # Dataset Dictionary: Real-World World Happiness & Life Satisfaction Dataset
 
-**Source:** [Kaggle: World Happiness Report (ahsan81/world-happiness-report)](https://www.kaggle.com/datasets/ahsan81/world-happiness-report) & [Gallup World Poll](https://www.gallup.com/analytics/318875/global-happiness-center.aspx) / [United Nations Sustainable Development Solutions Network (SDSN)](https://worldhappiness.report/).
+**Source:** [Kaggle: World Happiness Report (UN SDSN)](https://www.kaggle.com/datasets/unsdsn/world-happiness) & [Kaggle: World Happiness Panel](https://www.kaggle.com/datasets/mathurinache/world-happiness-report) / [Gallup World Poll](https://www.gallup.com/analytics/318875/global-happiness-center.aspx) / [United Nations Sustainable Development Solutions Network (SDSN)](https://worldhappiness.report/).
 
 This real-world dataset captures global subjective well-being across **166 countries** spanning **2005 to 2020** ($N=1,949$ country-year observations).
 

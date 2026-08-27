@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Dataset](https://img.shields.io/badge/Dataset-Kaggle%20World%20Happiness%20Report-20BEFF.svg?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/ahsan81/world-happiness-report)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle%20World%20Happiness%20Report-20BEFF.svg?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/unsdsn/world-happiness)
 [![Framework](https://img.shields.io/badge/ML-Scikit--Learn%20%7C%20XGBoost%20%7C%20LightGBM-orange.svg)](https://scikit-learn.org/)
 [![XAI](https://img.shields.io/badge/Explainable%20AI-SHAP-purple.svg)](https://shap.readthedocs.io/)
 [![Status](https://img.shields.io/badge/Status-Completed%20%26%20Verified-success.svg)]()
@@ -36,7 +36,7 @@ Subjective well-being is increasingly recognized by international organizations 
 
 ## 📊 Real-World Kaggle Dataset
 
-- **Source**: [Kaggle: World Happiness Report (ahsan81/world-happiness-report)](https://www.kaggle.com/datasets/ahsan81/world-happiness-report) & [UN SDSN / Gallup World Poll](https://worldhappiness.report/)
+- **Source**: [Kaggle: World Happiness Report (UN SDSN)](https://www.kaggle.com/datasets/unsdsn/world-happiness) & [Kaggle: World Happiness Panel Dataset](https://www.kaggle.com/datasets/mathurinache/world-happiness-report) / [UN SDSN & Gallup World Poll](https://worldhappiness.report/)
 - **Sample Size**: 1,949 country-year observations across 166 sovereign nations.
 
 | Feature Name | Type | Description |
@@ -219,5 +219,5 @@ print(f"Satisfaction Tier: {result['satisfaction_level']}")
 ## 📚 Citations & Acknowledgements
 
 - **Author**: [Muntasir Shawon](https://github.com/Muntasir-Shawon)
-- **Dataset**: [World Happiness Report on Kaggle](https://www.kaggle.com/datasets/ahsan81/world-happiness-report) & [Gallup World Poll](https://www.gallup.com/analytics/318875/global-happiness-center.aspx)
+- **Dataset**: [World Happiness Report on Kaggle (UN SDSN)](https://www.kaggle.com/datasets/unsdsn/world-happiness) & [Kaggle Panel Dataset](https://www.kaggle.com/datasets/mathurinache/world-happiness-report) / [Gallup World Poll](https://www.gallup.com/analytics/318875/global-happiness-center.aspx)
 - **XAI Framework**: *Lundberg, S. M., & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. NeurIPS.*
