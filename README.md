@@ -1,17 +1,19 @@
 # 🌐 Life Satisfaction Prediction using Machine Learning & Explainable AI (XAI)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg?logo=githubpages&logoColor=white)](https://muntasir-shawon.github.io/Life-Satisfaction-prediction-using-Machine-Learning-and-Explainable-AI/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Dataset](https://img.shields.io/badge/Dataset-Kaggle%20World%20Happiness%20Report-20BEFF.svg?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/unsdsn/world-happiness)
 [![Framework](https://img.shields.io/badge/ML-Scikit--Learn%20%7C%20XGBoost%20%7C%20LightGBM-orange.svg)](https://scikit-learn.org/)
 [![XAI](https://img.shields.io/badge/Explainable%20AI-SHAP-purple.svg)](https://shap.readthedocs.io/)
-[![Status](https://img.shields.io/badge/Status-Completed%20%26%20Verified-success.svg)]()
 
-> A production-grade Machine Learning and Explainable AI framework utilizing real-world data from the **Kaggle World Happiness Report & Gallup World Poll** ($N=1,949$ across 166 countries) to predict the **Cantril Life Ladder (Life Satisfaction Score)** and analyze socio-economic determinants using **SHAP**.
+> 🚀 **Live Interactive Web App**: **[https://muntasir-shawon.github.io/Life-Satisfaction-prediction-using-Machine-Learning-and-Explainable-AI/](https://muntasir-shawon.github.io/Life-Satisfaction-prediction-using-Machine-Learning-and-Explainable-AI/)**  
+> Anyone can now interactively adjust socio-economic indicators, predict subjective life satisfaction, and inspect instant Explainable AI (SHAP) feature attributions directly in the browser!
 
 ---
 
 ## 📌 Table of Contents
+- [🌟 Live Web Application](#-live-web-application)
 - [Project Overview](#-project-overview)
 - [Real-World Kaggle Dataset](#-real-world-kaggle-dataset)
 - [System Architecture](#-system-architecture)

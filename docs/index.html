@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Satisfaction Predictor & Explainable AI (XAI)</title>
+    <meta name="description" content="Predict Subjective Well-Being (Cantril Life Ladder) with Machine Learning and Explainable AI (SHAP) on real-world Kaggle World Happiness data.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark-glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+            border: 2px solid #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+
+    <!-- Top Navigation Banner -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Life Satisfaction Predictor</h1>
+                    <p class="text-xs text-slate-500 font-medium">Machine Learning & Explainable AI (XAI)</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="https://github.com/Muntasir-Shawon/Life-Satisfaction-prediction-using-Machine-Learning-and-Explainable-AI" target="_blank" class="inline-flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>GitHub Repo</span>
+                </a>
+                <a href="https://www.kaggle.com/datasets/unsdsn/world-happiness" target="_blank" class="inline-flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span>Kaggle Dataset</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Hero & Presets Section -->
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-indigo-950/10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-3">
+                        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                        <span>Trained on 1,949 Real Country-Year Surveys (UN SDSN & Gallup)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Predict & Explain Subjective Well-Being</h2>
+                    <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Adjust socio-economic, health, and psychological indicators to predict the continuous <strong>Cantril Life Ladder Score (0–10)</strong> and examine instant mathematical feature attributions via <strong>SHAP</strong>.
+                    </p>
+                </div>
+
+                <!-- Archetype Presets -->
+                <div class="flex flex-col sm:flex-row md:flex-col gap-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Quick Presets:</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="loadPreset('nordic')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-left transition flex items-center space-x-2">
+                            <span>🌲</span> <span>Nordic Model</span>
+                        </button>
+                        <button onclick="loadPreset('emerging')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-left transition flex items-center space-x-2">
+                            <span>🌴</span> <span>Emerging Nation</span>
+                        </button>
+                        <button onclick="loadPreset('vulnerable')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-left transition flex items-center space-x-2">
+                            <span>⚠️</span> <span>Vulnerable Area</span>
+                        </button>
+                        <button onclick="loadPreset('average')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-left transition flex items-center space-x-2">
+                            <span>🌐</span> <span>Global Average</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two-Column Interactive Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left: Interactive Parameter Sliders (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="sliders" class="w-5 h-5 text-blue-600"></i>
+                            <h3 class="font-bold text-slate-900 text-base">Predictive Features</h3>
+                        </div>
+                        <button onclick="loadPreset('average')" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Reset</button>
+                    </div>
+
+                    <form id="predictor-form" class="space-y-5" oninput="calculatePrediction()">
+
+                        <!-- 1. Regional Indicator -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                                <span>1. Geographic Region</span>
+                                <span class="text-slate-400 font-normal normal-case text-xs">Macro Context</span>
+                            </label>
+                            <select id="region" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                                <option value="Western Europe">Western Europe</option>
+                                <option value="North America and ANZ">North America & ANZ</option>
+                                <option value="Latin America and Caribbean">Latin America & Caribbean</option>
+                                <option value="Central and Eastern Europe">Central & Eastern Europe</option>
+                                <option value="East Asia">East Asia</option>
+                                <option value="Southeast Asia">Southeast Asia</option>
+                                <option value="Middle East and North Africa">Middle East & North Africa</option>
+                                <option value="Commonwealth of Independent States">Commonwealth of Ind. States (CIS)</option>
+                                <option value="South Asia">South Asia</option>
+                                <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
+                            </select>
+                        </div>
+
+                        <!-- 2. Log GDP per Capita -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    <span>Log GDP per Capita (PPP)</span>
+                                </label>
+                                <span id="val-gdp" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">9.36 ($11,600/yr)</span>
+                            </div>
+                            <input type="range" id="gdp" min="6.6" max="11.7" step="0.05" value="9.36" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Low ($750)</span>
+                                <span>Average ($11.6k)</span>
+                                <span>High ($120k)</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Social Support -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                    <span>Social Support Network</span>
+                                </label>
+                                <span id="val-social" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.81 (81%)</span>
+                            </div>
+                            <input type="range" id="social" min="0.25" max="1.0" step="0.01" value="0.81" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Low (25%)</span>
+                                <span>Moderate</span>
+                                <span>Strong (100%)</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Healthy Life Expectancy -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i>
+                                    <span>Healthy Life Expectancy</span>
+                                </label>
+                                <span id="val-health" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">63.4 Years</span>
+                            </div>
+                            <input type="range" id="health" min="35.0" max="78.0" step="0.5" value="63.4" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>35 yrs</span>
+                                <span>63.4 yrs</span>
+                                <span>78 yrs</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. Freedom of Life Choices -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-500"></i>
+                                    <span>Freedom to Make Life Choices</span>
+                                </label>
+                                <span id="val-freedom" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.74 (74%)</span>
+                            </div>
+                            <input type="range" id="freedom" min="0.25" max="1.0" step="0.01" value="0.74" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <!-- 6. Perceptions of Corruption -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-purple-500"></i>
+                                    <span>Perceptions of Corruption</span>
+                                </label>
+                                <span id="val-corruption" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.75</span>
+                            </div>
+                            <input type="range" id="corruption" min="0.05" max="0.99" step="0.01" value="0.75" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Clean (0.05)</span>
+                                <span>High Corruption (0.99)</span>
+                            </div>
+                        </div>
+
+                        <!-- 7. Positive Affect -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="smile" class="w-3.5 h-3.5 text-yellow-500"></i>
+                                    <span>Positive Emotional Affect (Joy/Laughter)</span>
+                                </label>
+                                <span id="val-positive" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.71</span>
+                            </div>
+                            <input type="range" id="positive" min="0.30" max="0.95" step="0.01" value="0.71" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <!-- 8. Negative Affect -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="frown" class="w-3.5 h-3.5 text-red-500"></i>
+                                    <span>Negative Emotional Affect (Stress/Worry)</span>
+                                </label>
+                                <span id="val-negative" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.27</span>
+                            </div>
+                            <input type="range" id="negative" min="0.08" max="0.70" step="0.01" value="0.27" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <!-- 9. Generosity -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center space-x-1.5">
+                                    <i data-lucide="gift" class="w-3.5 h-3.5 text-pink-500"></i>
+                                    <span>Generosity (Charitable Giving Index)</span>
+                                </label>
+                                <span id="val-generosity" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0.00</span>
+                            </div>
+                            <input type="range" id="generosity" min="-0.30" max="0.70" step="0.02" value="0.00" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right: Real-Time Results & XAI Visualizations (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 1. Primary Output Score Card -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Predicted Subjective Well-Being</span>
+                            <div class="flex items-baseline space-x-3">
+                                <span id="score-display" class="text-5xl sm:text-6xl font-black text-slate-900 tracking-tight">5.47</span>
+                                <span class="text-xl font-bold text-slate-400">/ 10.0</span>
+                            </div>
+                            <div class="flex items-center space-x-2 pt-1">
+                                <span id="tier-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                                    Moderate Well-Being
+                                </span>
+                                <span class="text-xs text-slate-500">Global Baseline: <strong>5.47</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Visual Meter -->
+                        <div class="w-full sm:w-48 bg-slate-100 p-4 rounded-xl border border-slate-200 text-center">
+                            <div class="text-[11px] font-semibold text-slate-500 mb-1">Cantril Ladder Scale</div>
+                            <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden flex shadow-inner">
+                                <div id="score-bar" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all duration-300" style="width: 54.7%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] font-bold text-slate-400 mt-1.5">
+                                <span>0 (Worst)</span>
+                                <span>5.0</span>
+                                <span>10 (Best)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Explainable AI (SHAP) Waterfall Decomposition -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base flex items-center space-x-2">
+                                <i data-lucide="bar-chart-2" class="w-5 h-5 text-indigo-600"></i>
+                                <span>SHAP Feature Attribution Breakdown</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">Mathematical impact of each factor on the predicted score relative to baseline ($5.47$).</p>
+                        </div>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-md">Live XAI</span>
+                    </div>
+
+                    <div id="shap-breakdown" class="space-y-2.5 pt-2">
+                        <!-- Dynamically populated SHAP bars -->
+                    </div>
+                </div>
+
+                <!-- 3. Key Boosters & Detractors Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center space-x-2 text-emerald-800 font-bold text-sm mb-3">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            <span>Top Positive Boosters (+)</span>
+                        </div>
+                        <ul id="boosters-list" class="space-y-2 text-xs text-emerald-950 font-medium">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center space-x-2 text-rose-800 font-bold text-sm mb-3">
+                            <i data-lucide="trending-down" class="w-4 h-4"></i>
+                            <span>Top Negative Detractors (-)</span>
+                        </div>
+                        <ul id="detractors-list" class="space-y-2 text-rose-950 font-medium">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. Global Radar Comparison -->
+                <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-blue-600"></i>
+                            <span>Multidimensional Profile vs. Regional Benchmark</span>
+                        </h3>
+                    </div>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>Developed by <a href="https://github.com/Muntasir-Shawon" target="_blank" class="font-bold text-slate-700 hover:text-blue-600">Muntasir Shawon</a> · Machine Learning & Explainable AI (XAI)</p>
+            <p>Data Source: <a href="https://www.kaggle.com/datasets/unsdsn/world-happiness" target="_blank" class="font-bold text-blue-600 hover:underline">Kaggle (UN SDSN & Gallup World Poll)</a></p>
+        </div>
+    </footer>
+
+    <!-- Client-Side Model & XAI Engine Script -->
+    <script>
+        // Model Parameters from Trained Ridge/Ensemble Pipeline
+        const MODEL_CONFIG = {
+            baseline: 5.467,
+            intercept: 5.4446,
+            means: {
+                Year: 2013.13,
+                Log_GDP_per_Capita: 9.365,
+                Social_Support: 0.813,
+                Healthy_Life_Expectancy: 63.38,
+                Freedom_Life_Choices: 0.742,
+                Generosity: -0.001,
+                Perceptions_of_Corruption: 0.751,
+                Positive_Affect: 0.709,
+                Negative_Affect: 0.268
+            },
+            stds: {
+                Year: 4.205,
+                Log_GDP_per_Capita: 1.150,
+                Social_Support: 0.118,
+                Healthy_Life_Expectancy: 7.392,
+                Freedom_Life_Choices: 0.141,
+                Generosity: 0.160,
+                Perceptions_of_Corruption: 0.182,
+                Positive_Affect: 0.107,
+                Negative_Affect: 0.084
+            },
+            coefs: {
+                Year: -0.0139,
+                Log_GDP_per_Capita: 0.4184,
+                Social_Support: 0.1605,
+                Healthy_Life_Expectancy: 0.0927,
+                Freedom_Life_Choices: 0.1151,
+                Generosity: 0.0808,
+                Perceptions_of_Corruption: -0.0561,
+                Positive_Affect: 0.1339,
+                Negative_Affect: -0.0749,
+                "Regional_Indicator_Western Europe": 0.3712,
+                "Regional_Indicator_North America and ANZ": 0.5105,
+                "Regional_Indicator_Latin America and Caribbean": 0.3686,
+                "Regional_Indicator_East Asia": -0.3030,
+                "Regional_Indicator_Southeast Asia": -0.3613,
+                "Regional_Indicator_Middle East and North Africa": 0.0703,
+                "Regional_Indicator_Commonwealth of Independent States": -0.0708,
+                "Regional_Indicator_South Asia": -0.1542,
+                "Regional_Indicator_Sub-Saharan Africa": -0.2837,
+                "Regional_Indicator_Central and Eastern Europe": 0.0000
+            }
+        };
+
+        const PRESETS = {
+            nordic: {
+                region: 'Western Europe',
+                gdp: 10.95,
+                social: 0.96,
+                health: 74.0,
+                freedom: 0.95,
+                corruption: 0.18,
+                positive: 0.82,
+                negative: 0.16,
+                generosity: 0.16
+            },
+            emerging: {
+                region: 'Latin America and Caribbean',
+                gdp: 9.45,
+                social: 0.88,
+                health: 67.5,
+                freedom: 0.81,
+                corruption: 0.78,
+                positive: 0.84,
+                negative: 0.28,
+                generosity: -0.05
+            },
+            vulnerable: {
+                region: 'Sub-Saharan Africa',
+                gdp: 7.65,
+                social: 0.58,
+                health: 52.0,
+                freedom: 0.65,
+                corruption: 0.84,
+                positive: 0.64,
+                negative: 0.38,
+                generosity: 0.02
+            },
+            average: {
+                region: 'Central and Eastern Europe',
+                gdp: 9.36,
+                social: 0.81,
+                health: 63.4,
+                freedom: 0.74,
+                corruption: 0.75,
+                positive: 0.71,
+                negative: 0.27,
+                generosity: 0.00
+            }
+        };
+
+        let radarChart = null;
+
+        function initRadarChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['GDP per Capita', 'Social Support', 'Health Expectancy', 'Freedom', 'Anti-Corruption', 'Positive Affect'],
+                    datasets: [
+                        {
+                            label: 'Current Profile',
+                            data: [50, 50, 50, 50, 50, 50],
+                            backgroundColor: 'rgba(37, 99, 235, 0.25)',
+                            borderColor: 'rgba(37, 99, 235, 0.9)',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#2563eb'
+                        },
+                        {
+                            label: 'Global Average Baseline',
+                            data: [50, 50, 50, 50, 50, 50],
+                            backgroundColor: 'rgba(148, 163, 184, 0.15)',
+                            borderColor: 'rgba(148, 163, 184, 0.6)',
+                            borderWidth: 1.5,
+                            borderDash: [4, 4],
+                            pointBackgroundColor: '#94a3b8'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(226, 232, 240, 0.8)' },
+                            grid: { color: 'rgba(226, 232, 240, 0.8)' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function loadPreset(key) {
+            const p = PRESETS[key];
+            if (!p) return;
+            document.getElementById('region').value = p.region;
+            document.getElementById('gdp').value = p.gdp;
+            document.getElementById('social').value = p.social;
+            document.getElementById('health').value = p.health;
+            document.getElementById('freedom').value = p.freedom;
+            document.getElementById('corruption').value = p.corruption;
+            document.getElementById('positive').value = p.positive;
+            document.getElementById('negative').value = p.negative;
+            document.getElementById('generosity').value = p.generosity;
+            calculatePrediction();
+        }
+
+        function calculatePrediction() {
+            // Read inputs
+            const region = document.getElementById('region').value;
+            const gdp = parseFloat(document.getElementById('gdp').value);
+            const social = parseFloat(document.getElementById('social').value);
+            const health = parseFloat(document.getElementById('health').value);
+            const freedom = parseFloat(document.getElementById('freedom').value);
+            const corruption = parseFloat(document.getElementById('corruption').value);
+            const positive = parseFloat(document.getElementById('positive').value);
+            const negative = parseFloat(document.getElementById('negative').value);
+            const generosity = parseFloat(document.getElementById('generosity').value);
+
+            // Update label badges
+            const estUSD = Math.round(Math.exp(gdp));
+            document.getElementById('val-gdp').textContent = `${gdp.toFixed(2)} (~$${estUSD.toLocaleString()}/yr)`;
+            document.getElementById('val-social').textContent = `${social.toFixed(2)} (${Math.round(social * 100)}%)`;
+            document.getElementById('val-health').textContent = `${health.toFixed(1)} Yrs`;
+            document.getElementById('val-freedom').textContent = `${freedom.toFixed(2)} (${Math.round(freedom * 100)}%)`;
+            document.getElementById('val-corruption').textContent = corruption.toFixed(2);
+            document.getElementById('val-positive').textContent = positive.toFixed(2);
+            document.getElementById('val-negative').textContent = negative.toFixed(2);
+            document.getElementById('val-generosity').textContent = generosity.toFixed(2);
+
+            // Standardize numerical inputs
+            const z_gdp = (gdp - MODEL_CONFIG.means.Log_GDP_per_Capita) / MODEL_CONFIG.stds.Log_GDP_per_Capita;
+            const z_social = (social - MODEL_CONFIG.means.Social_Support) / MODEL_CONFIG.stds.Social_Support;
+            const z_health = (health - MODEL_CONFIG.means.Healthy_Life_Expectancy) / MODEL_CONFIG.stds.Healthy_Life_Expectancy;
+            const z_freedom = (freedom - MODEL_CONFIG.means.Freedom_Life_Choices) / MODEL_CONFIG.stds.Freedom_Life_Choices;
+            const z_corruption = (corruption - MODEL_CONFIG.means.Perceptions_of_Corruption) / MODEL_CONFIG.stds.Perceptions_of_Corruption;
+            const z_positive = (positive - MODEL_CONFIG.means.Positive_Affect) / MODEL_CONFIG.stds.Positive_Affect;
+            const z_negative = (negative - MODEL_CONFIG.means.Negative_Affect) / MODEL_CONFIG.stds.Negative_Affect;
+            const z_generosity = (generosity - MODEL_CONFIG.means.Generosity) / MODEL_CONFIG.stds.Generosity;
+
+            // Region effect
+            const regionKey = `Regional_Indicator_${region}`;
+            const regEffect = MODEL_CONFIG.coefs[regionKey] || 0.0;
+
+            // Compute SHAP feature contributions (phi)
+            const shapContributions = [
+                { name: 'Log GDP per Capita', phi: z_gdp * MODEL_CONFIG.coefs.Log_GDP_per_Capita, val: `$${estUSD.toLocaleString()}` },
+                { name: 'Social Support Network', phi: z_social * MODEL_CONFIG.coefs.Social_Support, val: `${Math.round(social * 100)}%` },
+                { name: 'Healthy Life Expectancy', phi: z_health * MODEL_CONFIG.coefs.Healthy_Life_Expectancy, val: `${health.toFixed(1)} yrs` },
+                { name: 'Freedom of Life Choices', phi: z_freedom * MODEL_CONFIG.coefs.Freedom_Life_Choices, val: `${Math.round(freedom * 100)}%` },
+                { name: 'Positive Daily Affect', phi: z_positive * MODEL_CONFIG.coefs.Positive_Affect, val: positive.toFixed(2) },
+                { name: 'Perception of Corruption', phi: z_corruption * MODEL_CONFIG.coefs.Perceptions_of_Corruption, val: corruption.toFixed(2) },
+                { name: 'Negative Daily Affect', phi: z_negative * MODEL_CONFIG.coefs.Negative_Affect, val: negative.toFixed(2) },
+                { name: 'Generosity Index', phi: z_generosity * MODEL_CONFIG.coefs.Generosity, val: generosity.toFixed(2) },
+                { name: `Regional Effect (${region})`, phi: regEffect, val: region }
+            ];
+
+            // Sum up for score
+            let totalScore = MODEL_CONFIG.intercept + shapContributions.reduce((acc, cur) => acc + cur.phi, 0);
+            totalScore = Math.max(2.0, Math.min(8.5, totalScore));
+
+            // Update UI Score & Tier
+            document.getElementById('score-display').textContent = totalScore.toFixed(2);
+            document.getElementById('score-bar').style.width = `${(totalScore / 10.0) * 100}%`;
+
+            const tierBadge = document.getElementById('tier-badge');
+            if (totalScore >= 6.20) {
+                tierBadge.textContent = 'High Well-Being Tier';
+                tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+            } else if (totalScore >= 4.80) {
+                tierBadge.textContent = 'Moderate Well-Being Tier';
+                tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300';
+            } else {
+                tierBadge.textContent = 'Low / At-Risk Well-Being Tier';
+                tierBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300';
+            }
+
+            // Render SHAP Waterfall / Bars
+            renderShapBreakdown(shapContributions);
+
+            // Render Boosters & Detractors
+            renderBoostersAndDetractors(shapContributions);
+
+            // Update Radar Chart
+            updateRadarChart(gdp, social, health, freedom, corruption, positive);
+        }
+
+        function renderShapBreakdown(contributions) {
+            const container = document.getElementById('shap-breakdown');
+            container.innerHTML = '';
+
+            const sorted = [...contributions].sort((a, b) => Math.abs(b.phi) - Math.abs(a.phi));
+            const maxPhi = Math.max(...sorted.map(c => Math.abs(c.phi)), 0.6);
+
+            sorted.slice(0, 7).forEach(item => {
+                const isPositive = item.phi >= 0;
+                const pct = Math.min(100, Math.round((Math.abs(item.phi) / maxPhi) * 100));
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center text-xs justify-between gap-3';
+                row.innerHTML = `
+                    <div class="w-36 font-semibold text-slate-700 truncate" title="${item.name}">${item.name}</div>
+                    <div class="flex-grow bg-slate-100 h-3 rounded-full overflow-hidden flex items-center ${isPositive ? 'justify-start' : 'justify-end'}">
+                        <div class="h-full rounded-full ${isPositive ? 'bg-emerald-500' : 'bg-rose-500'}" style="width: ${pct}%;"></div>
+                    </div>
+                    <div class="w-16 text-right font-bold ${isPositive ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${isPositive ? '+' : ''}${item.phi.toFixed(3)}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderBoostersAndDetractors(contributions) {
+            const boostersList = document.getElementById('boosters-list');
+            const detractorsList = document.getElementById('detractors-list');
+            boostersList.innerHTML = '';
+            detractorsList.innerHTML = '';
+
+            const boosters = contributions.filter(c => c.phi > 0).sort((a, b) => b.phi - a.phi).slice(0, 3);
+            const detractors = contributions.filter(c => c.phi < 0).sort((a, b) => a.phi - b.phi).slice(0, 3);
+
+            if (boosters.length === 0) {
+                boostersList.innerHTML = '<li class="text-slate-400 italic">No significant positive drivers</li>';
+            } else {
+                boosters.forEach(b => {
+                    const li = document.createElement('li');
+                    li.className = 'flex justify-between items-center';
+                    li.innerHTML = `<span>${b.name} (${b.val})</span> <span class="font-bold text-emerald-700">+${b.phi.toFixed(3)} pts</span>`;
+                    boostersList.appendChild(li);
+                });
+            }
+
+            if (detractors.length === 0) {
+                detractorsList.innerHTML = '<li class="text-slate-400 italic">No significant negative drivers</li>';
+            } else {
+                detractors.forEach(d => {
+                    const li = document.createElement('li');
+                    li.className = 'flex justify-between items-center';
+                    li.innerHTML = `<span>${d.name} (${d.val})</span> <span class="font-bold text-rose-700">${d.phi.toFixed(3)} pts</span>`;
+                    detractorsList.appendChild(li);
+                });
+            }
+        }
+
+        function updateRadarChart(gdp, social, health, freedom, corruption, positive) {
+            if (!radarChart) return;
+            const normGDP = ((gdp - 6.6) / (11.7 - 6.6)) * 100;
+            const normSocial = ((social - 0.25) / (1.0 - 0.25)) * 100;
+            const normHealth = ((health - 35) / (78 - 35)) * 100;
+            const normFreedom = ((freedom - 0.25) / (1.0 - 0.25)) * 100;
+            const normAntiCorruption = ((0.99 - corruption) / (0.99 - 0.05)) * 100;
+            const normPositive = ((positive - 0.30) / (0.95 - 0.30)) * 100;
+
+            radarChart.data.datasets[0].data = [
+                Math.round(normGDP),
+                Math.round(normSocial),
+                Math.round(normHealth),
+                Math.round(normFreedom),
+                Math.round(normAntiCorruption),
+                Math.round(normPositive)
+            ];
+            radarChart.update();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initRadarChart();
+            calculatePrediction();
+        });
+    </script>
+</body>
+</html>
